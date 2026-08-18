@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabay-Aral: School & Community Resilience Hub</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Emergency Announcement Marquee / Banner -->
+    <div id="announcement-banner" class="bg-rose-600 text-white px-4 py-2.5 text-xs font-semibold shadow-md flex justify-between items-center z-50">
+        <div class="flex items-center space-x-2 overflow-hidden">
+            <span class="bg-white text-rose-600 px-2 py-0.5 rounded-full uppercase tracking-wider text-[10px] font-bold animate-pulse">Abiso sa Klase</span>
+            <span id="announcement-text" class="truncate">WALA NA PANG KLASE: Bagyong Ambo - Signal No. 3. Lahat ng face-to-face at online classes ay kanselado hanggang bukas. Mag-ingat ang lahat.</span>
+        </div>
+        <button onclick="dismissAnnouncement()" class="text-rose-200 hover:text-white ml-2"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div id="header-logo-container" class="bg-emerald-600 text-white p-2.5 rounded-xl shadow-md flex items-center justify-center w-10 h-10">
+                    <i class="fa-solid fa-school-flag text-lg"></i>
+                </div>
+                <div>
+                    <h1 id="brand-school-name" class="font-extrabold text-slate-900 text-base sm:text-lg leading-tight">Gabay-Aral Resilience Hub</h1>
+                    <p class="text-[11px] text-slate-500 font-medium">Ligtas na Paaralan at Tuloy-tuloy na Edukasyon sa Panahon ng Kalamidad</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button onclick="openEmergencyModal()" class="bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm flex items-center space-x-1.5 animate-bounce">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span class="hidden sm:inline">Mag-ulat ng Emergency</span>
+                </button>
+                <button id="auth-action-btn" onclick="openLoginModal()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3.5 py-2 rounded-xl text-xs font-semibold transition border border-emerald-200 flex items-center space-x-1.5">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>Teacher / Admin Login</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub-navigation Tabs -->
+    <nav class="bg-white border-b border-slate-200 shadow-sm sticky top-[57px] z-40">
+        <div class="max-w-7xl mx-auto px-4 flex space-x-1 sm:space-x-4 overflow-x-auto">
+            <button onclick="switchTab('dashboard')" id="btn-dashboard" class="tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-600 flex items-center space-x-2 whitespace-nowrap">
+                <i class="fa-solid fa-house-chimney"></i>
+                <span>Tahanan / Dashboard</span>
+            </button>
+            <button onclick="switchTab('modules')" id="btn-modules" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-emerald-600 flex items-center space-x-2 whitespace-nowrap">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Mga Modyul & Aralin</span>
+            </button>
+            <button onclick="switchTab('volunteers')" id="btn-volunteers" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-emerald-600 flex items-center space-x-2 whitespace-nowrap">
+                <i class="fa-solid fa-award"></i>
+                <span>Volunteer Hub & Sertipiko</span>
+            </button>
+            <button onclick="switchTab('updates')" id="btn-updates" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-emerald-600 flex items-center space-x-2 whitespace-nowrap">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>Balita & Abiso sa Klase</span>
+            </button>
+            <button onclick="switchTab('community')" id="btn-community" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-emerald-600 flex items-center space-x-2 whitespace-nowrap">
+                <i class="fa-solid fa-hands-holding-child"></i>
+                <span>Ugnayang Komunidad</span>
+            </button>
+            <button onclick="switchTab('ai')" id="btn-ai" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-emerald-600 flex items-center space-x-2 whitespace-nowrap">
+                <i class="fa-solid fa-robot"></i>
+                <span>AI Tutor & Gabay</span>
+            </button>
+            <button onclick="switchTab('management')" id="btn-management" class="tab-btn hidden px-4 py-3 text-sm font-medium border-b-2 border-transparent text-emerald-700 hover:text-emerald-900 flex items-center space-x-2 whitespace-nowrap bg-emerald-50/50">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span id="management-tab-title">Portal Management</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full space-y-6">
+
+        <!-- TAB 1: DASHBOARD -->
+        <section id="tab-dashboard" class="space-y-6">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-br from-emerald-800 to-teal-900 text-white p-6 sm:p-10 rounded-3xl shadow-xl relative overflow-hidden">
+                <div class="absolute right-0 bottom-0 opacity-10 transform translate-x-6 translate-y-6">
+                    <i class="fa-solid fa-shield-heart text-[280px]"></i>
+                </div>
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <span class="bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 text-xs px-3 py-1 rounded-full uppercase tracking-wider font-bold">Community Resilience Portal</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Panatilihing Ligtas at May Gabay ang mga Mag-aaral</h2>
+                    <p class="text-emerald-100 text-sm sm:text-base leading-relaxed">Isang sentralisadong plataporma para sa mga modyul sa panahon ng sakuna, real-time na abiso sa suspensyon ng klase, emergency hotline, at ugnayan ng komunidad.</p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="switchTab('modules')" class="bg-white text-emerald-900 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm hover:bg-emerald-50 transition shadow">
+                            <i class="fa-solid fa-book-open mr-2"></i> Tingnan ang mga Modyul
+                        </button>
+                        <button onclick="switchTab('ai')" class="bg-emerald-700 hover:bg-emerald-600 text-white font-semibold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition border border-emerald-600">
+                            <i class="fa-solid fa-robot mr-2"></i> Magtanong sa AI Tutor
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="bg-emerald-50 text-emerald-600 p-3.5 rounded-xl text-xl">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium">Mga Aktibong Modyul</p>
+                        <h3 class="text-xl font-bold text-slate-800" id="stat-modules">0</h3>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="bg-amber-50 text-amber-600 p-3.5 rounded-xl text-xl">
+                        <i class="fa-solid fa-hands-bound"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium">Aktibong Volunteers</p>
+                        <h3 class="text-xl font-bold text-slate-800" id="stat-volunteers">0</h3>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="bg-teal-50 text-teal-600 p-3.5 rounded-xl text-xl">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium">Community Updates</p>
+                        <h3 class="text-xl font-bold text-slate-800" id="stat-updates">0</h3>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                    <div class="bg-emerald-50 text-emerald-600 p-3.5 rounded-xl text-xl">
+                        <i class="fa-solid fa-hands-helping"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium">Evacuation Centers</p>
+                        <h3 class="text-xl font-bold text-slate-800" id="stat-help">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid: Emergency Status & Recent Modules -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left: Recent Emergency Status & Hotlines -->
+                <div class="space-y-6 lg:col-span-1">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="font-bold text-slate-800 text-base flex items-center space-x-2">
+                            <i class="fa-solid fa-phone-volume text-emerald-600"></i>
+                            <span>Mga Emergency Hotline</span>
+                        </h3>
+                        <div id="admin-contacts-list" class="space-y-3">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="font-bold text-slate-800 text-base flex items-center space-x-2">
+                            <i class="fa-solid fa-circle-info text-rose-600"></i>
+                            <span>Kalagayan ng Barangay & Paaralan</span>
+                        </h3>
+                        <div class="p-4 bg-rose-50 border border-rose-200 rounded-xl space-y-2">
+                            <span class="inline-block bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Kasalukuyang Lagay</span>
+                            <h4 id="dash-status-title" class="font-bold text-rose-900 text-sm">Suspension Alert: Bagyong Ambo</h4>
+                            <p id="dash-status-desc" class="text-xs text-rose-800 leading-relaxed">Lahat ng pasok ay kanselado. Ang covered court ng eskwelahan ay bukas bilang evacuation center para sa mga pamilyang apektado ng pagbaha.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Quick Module Feed -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm lg:col-span-2 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-bold text-slate-800 text-base flex items-center space-x-2">
+                            <i class="fa-solid fa-book-bookmark text-emerald-600"></i>
+                            <span>Bagong Upload na Modyul</span>
+                        </h3>
+                        <button onclick="switchTab('modules')" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">Tingnan Lahat &rarr;</button>
+                    </div>
+                    <div id="dashboard-modules-preview" class="space-y-3">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: MODULES -->
+        <section id="tab-modules" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-800">Mga Modyul at Self-Learning Kits</h2>
+                    <p class="text-sm text-slate-500">Nagmumula sa mga awtorisadong guro para sa patuloy na pag-aaral ng mag-aaral.</p>
+                </div>
+                <div class="flex items-center space-x-2 w-full sm:w-auto">
+                    <input type="text" id="search-module" oninput="renderModules()" placeholder="Maghanap ng paksa o guro..." class="w-full sm:w-64 px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <select id="filter-grade" onchange="renderModules()" class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        <option value="all">Lahat ng Asignatura / Guro</option>
+                    </select>
+                </div>
+            </div>
+            <div id="modules-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- TAB 2.5: VOLUNTEER HUB & CERTIFICATE GENERATOR -->
+        <section id="tab-volunteers" class="hidden space-y-6">
+            <div class="bg-gradient-to-r from-amber-600 to-amber-700 text-white p-6 md:p-8 rounded-2xl shadow-md relative overflow-hidden">
+                <div class="absolute right-0 bottom-0 opacity-10 transform translate-x-4 translate-y-4">
+                    <i class="fa-solid fa-award text-9xl"></i>
+                </div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="bg-white/25 text-white text-xs px-2.5 py-1 rounded-full uppercase tracking-wider font-semibold">Special Feature</span>
+                    <h2 class="text-2xl font-bold mt-2">Volunteer & Offline Module Distribution Tracker</h2>
+                    <p class="text-amber-100 text-sm mt-1">Maraming salamat sa ating mga community volunteers na nag-download at nag-print ng mga modyul upang ihatid nang personal sa mga batang stranded sa gitna ng kalamidad!</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Volunteer Action & Certificate Generator Form -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm lg:col-span-1 space-y-4">
+                    <h3 class="font-bold text-slate-800 flex items-center space-x-2">
+                        <i class="fa-solid fa-certificate text-amber-600"></i>
+                        <span>Mag-claim ng Certificate of Recognition</span>
+                    </h3>
+                    <p class="text-xs text-slate-500">I-log ang iyong pangalan at ang bilang ng mga modyul na nai-download/naihatid mo sa mga bata para makabuo ng opisyal na digital certificate.</p>
+                    <form onsubmit="generateVolunteerCertificate(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Pangalan ng Volunteer / Grupo</label>
+                            <input type="text" id="vol-name-input" required placeholder="Hal. Juan Dela Cruz & Family" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Barangay / Komunidad na Pinaghatiran</label>
+                            <input type="text" id="vol-loc-input" required placeholder="Hal. Brgy. San Isidro Evacuation Hub" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Bilang ng Modyul na Nai-download & Naihatid</label>
+                            <input type="number" id="vol-count-input" min="1" value="5" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                        </div>
+                        <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-print"></i>
+                            <span>Buuin ang Certificate</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Live Volunteer Registry & Stats -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm lg:col-span-2 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="font-bold text-slate-800 flex items-center space-x-2">
+                                <i class="fa-solid fa-users text-amber-600"></i>
+                                <span>Talaan ng mga Aktibong Volunteers</span>
+                            </h3>
+                            <p class="text-xs text-slate-500">Kabuuang modyul na nailikas at naipamahagi sa mga bata sa buong komunidad.</p>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-xl text-right">
+                            <span class="block text-[10px] text-amber-800 font-bold uppercase tracking-wider">Total Modyul Naibigay</span>
+                            <span class="text-lg font-extrabold text-amber-700" id="total-vol-modules-counter">0</span>
+                        </div>
+                    </div>
+                    
+                    <div id="volunteers-registry-list" class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- CERTIFICATE DISPLAY PREVIEW BOX -->
+            <div id="certificate-preview-card" class="bg-white p-8 rounded-2xl border-4 border-amber-500 shadow-lg relative overflow-hidden max-w-3xl mx-auto hidden">
+                <div class="absolute inset-0 opacity-5 flex items-center justify-center pointer-events-none">
+                    <i class="fa-solid fa-graduation-cap text-[250px]"></i>
+                </div>
+                <div class="text-center space-y-4 relative z-10">
+                    <div class="flex justify-center items-center space-x-2">
+                        <i class="fa-solid fa-award text-amber-600 text-3xl"></i>
+                        <span class="text-xs font-bold uppercase tracking-widest text-amber-800">Republic of the Philippines • Gabay-Aral Portal</span>
+                    </div>
+                    <h3 class="text-3xl font-serif font-extrabold text-slate-900 tracking-wide pt-2">CERTIFICATE OF RECOGNITION</h3>
+                    <p class="text-xs text-slate-500 italic">Ipinagkakaloob ang katibayang ito kay:</p>
+                    
+                    <div class="py-2">
+                        <h4 id="cert-recipient-name" class="text-2xl font-bold text-emerald-800 border-b-2 border-slate-300 pb-1 max-w-lg mx-auto inline-block px-6">Pangalan ng Volunteer</h4>
+                    </div>
+
+                    <p class="text-xs text-slate-600 max-w-lg mx-auto leading-relaxed">
+                        Sa kanyang buong-pusong malasakit, aktibong pakikilahok, at boluntaryong pag-download at paghahatid ng <span id="cert-modules-count" class="font-bold text-emerald-700">0</span> offline learning modules sa mga batang apektado ng kalamidad sa <span id="cert-location" class="font-semibold text-slate-800">Barangay</span> ngayong taon 2026.
+                    </p>
+
+                    <div class="pt-8 grid grid-cols-2 gap-8 text-center text-xs">
+                        <div>
+                            <div class="font-bold text-slate-800 border-t border-slate-400 pt-1 max-w-[200px] mx-auto">Punong Guro / Admin</div>
+                            <p class="text-slate-500 mt-0.5">Gabay-Aral Resilience Team</p>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-800 border-t border-slate-400 pt-1 max-w-[200px] mx-auto">LGU / DRRM Head</div>
+                            <p class="text-slate-500 mt-0.5">Community Operations</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 flex justify-center space-x-3">
+                        <button onclick="printCertificate()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-xl text-xs shadow transition flex items-center space-x-1.5">
+                            <i class="fa-solid fa-print"></i>
+                            <span>I-print / I-save bilang PDF</span>
+                        </button>
+                        <button onclick="closeCertificate()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2.5 rounded-xl text-xs transition">
+                            Isara
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: UPDATES -->
+        <section id="tab-updates" class="hidden space-y-6">
+            <div class="flex justify-between items-center bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-800">Balita at Abiso sa Klase</h2>
+                    <p class="text-sm text-slate-500">Opisyal na anunsyo mula sa pamunuan ng paaralan at lokal na pamahalaan.</p>
+                </div>
+            </div>
+            <div id="updates-container" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB 4: COMMUNITY -->
+        <section id="tab-community" class="hidden space-y-6">
+            <div class="flex justify-between items-center bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-800">Ugnayang Komunidad & Evacuation Hubs</h2>
+                    <p class="text-sm text-slate-500">Direktoryo ng mga evacuation centers at mga ulat ng emergency mula sa komunidad.</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Evacuation Centers -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="font-bold text-slate-800 flex items-center space-x-2">
+                        <i class="fa-solid fa-house-chimney-medical text-emerald-600"></i>
+                        <span>Mga Bukas na Evacuation Centers</span>
+                    </h3>
+                    <div id="evacuation-list" class="space-y-3"></div>
+                </div>
+
+                <!-- Emergency Reports Feed -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="font-bold text-slate-800 flex items-center space-x-2">
+                        <i class="fa-solid fa-triangle-exclamation text-rose-600"></i>
+                        <span>Live Emergency Reports ng Komunidad</span>
+                    </h3>
+                    <div id="community-reports-list" class="space-y-3 max-h-[400px] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: AI TUTOR -->
+        <section id="tab-ai" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[650px] overflow-hidden">
+                <div class="bg-emerald-800 text-white p-4 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-white/10 p-2.5 rounded-xl">
+                            <i class="fa-solid fa-robot text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-base">Gabay-AI Tutor</h3>
+                            <p class="text-xs text-emerald-200">Magtanong tungkol sa iyong aralin o humingi ng payo pangkaligtasan sa panahon ng sakuna.</p>
+                        </div>
+                    </div>
+                    <span class="bg-emerald-600 text-[10px] uppercase font-bold px-2.5 py-1 rounded-full">Online 24/7</span>
+                </div>
+
+                <div id="ai-chat-box" class="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50">
+                    <div class="flex items-start space-x-3">
+                        <div class="bg-emerald-700 text-white p-2 rounded-xl text-xs"><i class="fa-solid fa-robot"></i></div>
+                        <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 text-xs text-slate-700 max-w-lg leading-relaxed">
+                            Magandang araw! Ako ang iyong Gabay-AI Tutor. May katanungan ka ba sa iyong mga modyul o nais mo bang malaman ang mga hakbang pangkaligtasan habang may bagyo? Huwag mag-atubiling magtanong!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-white border-t border-slate-200 flex items-center space-x-2">
+                    <input type="text" id="ai-user-input" onkeypress="handleAIPressKey(event)" placeholder="I-type ang iyong tanong dito..." class="flex-1 px-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <button onclick="sendAIMessage()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition shadow flex items-center space-x-2">
+                        <span>Ipadala</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: MANAGEMENT PORTAL (Teacher/Admin) -->
+        <section id="tab-management" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Control Panel</span>
+                    <h2 class="text-xl font-bold text-slate-800 mt-1" id="management-heading">Portal Management</h2>
+                    <p class="text-xs text-slate-500">Pamahalaan ang sistema, mag-upload ng mga modyul, o baguhin ang impormasyon ng paaralan.</p>
+                </div>
+                <div id="admin-only-badge" class="hidden bg-purple-50 text-purple-700 border border-purple-200 px-3 py-1.5 rounded-xl text-xs font-bold">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> Admin Privileges Active
+                </div>
+            </div>
+
+            <!-- Teacher Section: Upload Module -->
+            <div id="teacher-management-panel" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <h3 class="font-bold text-slate-800 flex items-center space-x-2 text-base">
+                    <i class="fa-solid fa-cloud-arrow-up text-emerald-600"></i>
+                    <span>Mag-upload ng Bagong Modyul o Aralin</span>
+                </h3>
+                <form onsubmit="handleTeacherUpload(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Pamagat ng Modyul</label>
+                        <input type="text" id="teacher-mod-title" required placeholder="Hal. Aralin sa Matematika 4 - Fractions" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Asignatura</label>
+                        <input type="text" id="teacher-mod-subject" required placeholder="Hal. Matematika" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Antas (Grade Level)</label>
+                        <input type="text" id="teacher-mod-grade" required placeholder="Hal. Grade 4" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                    </div>
+                    <div class="sm:col-span-3 flex justify-end">
+                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition shadow flex items-center space-x-2">
+                            <i class="fa-solid fa-upload"></i>
+                            <span>I-publish ang Modyul</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Admin Section: System Settings -->
+            <div id="admin-management-panel" class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <h3 class="font-bold text-slate-800 flex items-center space-x-2 text-base">
+                    <i class="fa-solid fa-sliders text-purple-600"></i>
+                    <span>I-edit ang Impormasyon ng Paaralan & Sistema</span>
+                </h3>
+                <form onsubmit="handleAdminSettingsUpdate(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Pangalan ng Paaralan / Hub</label>
+                        <input type="text" id="admin-school-name" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Telepono / Hotline</label>
+                        <input type="text" id="admin-school-phone" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Pangkalahatang Anunsyo sa Dashboard (Bagyo / Klase)</label>
+                        <textarea id="admin-announcement-input" rows="2" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
+                    </div>
+                    <div class="sm:col-span-2 flex justify-end">
+                        <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition shadow flex items-center space-x-2">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>I-save ang mga Pagbabago</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500 space-y-1">
+        <p class="font-semibold text-slate-700">Gabay-Aral: School & Community Resilience Hub</p>
+        <p>Isang plataporma para sa ligtas at patuloy na pagkatuto sa panahon ng kalamidad.</p>
+    </footer>
+
+    <!-- Emergency Report Modal -->
+    <div id="emergency-modal" class="fixed inset-0 bg-slate-900/50 flex items-center justify-center z-[100] hidden opacity-0 transition-opacity">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden transform scale-95 transition-transform duration-200 p-6 m-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-rose-600 flex items-center space-x-2">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Mag-ulat ng Emergency</span>
+                </h3>
+                <button onclick="closeEmergencyModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form onsubmit="handleEmergencySubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Pangalan ng Nag-uulat</label>
+                    <input type="text" id="emergency-name" required placeholder="Buong Pangalan" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Lugar / Sitwasyon</label>
+                    <textarea id="emergency-desc" rows="3" required placeholder="Ilarawan ang kalagayan (Hal. Bahay namin sa Brgy. San Jose ay binabaha na...)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Mag-upload ng Larawan (Opsyonal)</label>
+                    <input type="file" id="emergency-img" accept="image/*" onchange="previewEmergencyImage(event)" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-rose-50 file:text-rose-700 hover:file:bg-rose-100">
+                    <div id="img-preview-container" class="mt-2 hidden">
+                        <img id="emergency-img-preview" src="" alt="Preview" class="h-24 rounded-xl object-cover border border-slate-200">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-xl text-sm transition shadow-md">Ipadala ang Report</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Teacher / Admin Login Modal -->
+    <div id="login-modal" class="fixed inset-0 bg-slate-900/50 flex items-center justify-center z-[100] hidden opacity-0 transition-opacity">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm overflow-hidden transform scale-95 transition-transform duration-200 p-6 m-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="login-modal-title" class="text-lg font-bold text-slate-800">Login sa Portal</h3>
+                <button onclick="closeModal('login-modal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            
+            <!-- Toggle Mode Tabs -->
+            <div class="flex bg-slate-100 p-1 rounded-xl mb-4 text-xs font-semibold">
+                <button id="login-tab-btn" onclick="switchAuthMode('login')" class="flex-1 py-2 rounded-lg bg-white text-emerald-700 shadow-sm transition">Mag-log in</button>
+                <button id="register-tab-btn" onclick="switchAuthMode('register')" class="flex-1 py-2 rounded-lg text-slate-500 transition">Gumawa ng Account</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="auth-login-form" onsubmit="handlePortalLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Email (DepEd o Admin)</label>
+                    <input type="email" id="login-email" required placeholder="hal. pangalan@deped.gov.ph" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+                    <input type="password" id="login-pass" required placeholder="••••••••" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500">
+                </div>
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition shadow">Mag-sign In</button>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="auth-register-form" onsubmit="handlePortalRegister(event)" class="space-y-3 hidden">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Buong Pangalan</label>
+                    <input type="text" id="reg-name" required placeholder="Juan Dela Cruz" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Uri ng Account</label>
+                    <select id="reg-role" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:border-emerald-500 bg-white">
+                        <option value="teacher">Guro (DepEd Email)</option>
+                        <option value="admin">System Administrator</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+                    <input type="email" id="reg-email" required placeholder="pangalan@deped.gov.ph o admin" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+                    <input type="password" id="reg-pass" required placeholder="••••••••" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:border-emerald-500">
+                </div>
+                <button type="submit" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 rounded-xl text-sm transition shadow">Rehistrahin ang Account</button>
+            </form>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 text-center">
+                Demo accounts: <span class="font-mono text-emerald-700 font-bold">admin@gabay.edu</span> / <span class="font-mono text-emerald-700 font-bold">teacher@deped.gov.ph</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div id="download-modal" class="fixed inset-0 bg-slate-900/50 flex items-center justify-center z-[100] hidden opacity-0 transition-opacity">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm overflow-hidden transform scale-95 transition-transform duration-200 p-6 m-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-slate-800">I-download ang Modyul</h3>
+                <button onclick="closeModal('download-modal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Bago i-download ang <span id="download-mod-title" class="font-bold text-slate-700"></span>, mangyaring ilagay ang iyong detalye para sa aming records.</p>
+            <form onsubmit="handleDownloadSubmit(event)" class="space-y-4">
+                <input type="hidden" id="download-mod-id">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Pangalan</label>
+                    <input type="text" id="dl-name" required placeholder="Buong Pangalan" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Ano ang iyong Role?</label>
+                    <select id="dl-role" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500">
+                        <option value="Mag-aaral">Mag-aaral</option>
+                        <option value="Magulang">Magulang</option>
+                        <option value="Volunteer">Volunteer</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Magpatuloy sa Download</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert Box -->
+    <div id="custom-alert-box" class="fixed bottom-24 right-4 sm:bottom-4 sm:right-4 bg-slate-800 text-white px-6 py-3 rounded-xl shadow-lg z-[150] transform transition-transform duration-300 translate-y-32 opacity-0 flex items-center space-x-3 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="alert-box-text" class="text-xs font-medium">Alert message here</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let appState = {
+            currentUser: null,
+            
+            schoolBranding: {
+                name: "Gabay-Aral Hub",
+                phone: "(043) 123-4567 / 0912-345-6789",
+                announcement: "WALA NA PANG KLASE: Bagyong Ambo - Signal No. 3. Lahat ng face-to-face at online classes ay kanselado hanggang bukas. Mag-ingat ang lahat."
+            },
+
+            registeredUsers: [
+                { name: "Admin Lead", email: "admin@gabay.edu", pass: "admin123", role: "admin" },
+                { name: "Teacher Maria Santos", email: "teacher@deped.gov.ph", pass: "teacher123", role: "teacher" }
+            ],
+
+            volunteers: [
+                { id: 1, name: "Kapatirang Kabataan ng San Isidro", location: "Central Elementary School Evacuation Center", count: 12, date: "Kaninang umaga" },
+                { id: 2, name: "Guro Maria Santos & Family", location: "Zone 1 & 2 Residential Area", count: 8, date: "Kahapon" },
+                { id: 3, name: "Sangguniang Kabataan Volunteers", location: "Barangay San Jose Covered Court", count: 15, date: "2 araw ang nakalipas" }
+            ],
+
+            modules: [
+                { id: 1, title: "Aralin sa Matematika 4: Pag-unawa sa Fractions", subject: "Matematika", grade: "Grade 4", teacher: "Guro Maria Santos", date: "Oktubre 24, 2026" },
+                { id: 2, title: "Science Self-Learning Kit: Weather Patterns & Typhoons", subject: "Science", grade: "Grade 5", teacher: "Guro Juan Reyes", date: "Oktubre 23, 2026" },
+                { id: 3, title: "Araling Panlipunan: Kahandaan sa Panahon ng Bagyo", subject: "AP", grade: "Grade 6", teacher: "Guro Ana Cruz", date: "Oktubre 22, 2026" }
+            ],
+
+            updates: [
+                { id: 1, title: "Kanselasyon ng Klase dulot ng Bagyong Ambo", date: "Oktubre 24, 2026 - 6:00 AM", content: "Batay sa abiso ng LGU at PAGASA, suspendido ang klase sa lahat ng antas ngayong araw.", category: "Suspension" },
+                { id: 2, title: "Pamimigay ng Printed Modules sa Evacuation Hub", date: "Oktubre 23, 2026 - 2:00 PM", content: "Maaari nang makuha ng mga magulang ang printed self-learning modules sa covered court.", category: "Akademiko" }
+            ],
+
+            evacuations: [
+                { name: "Central Elementary School Covered Court", capacity: "Available (500 pax)", contact: "0912-345-6789", status: "Bukas" },
+                { name: "Barangay San Jose Gymnasium", capacity: "Available (300 pax)", contact: "0919-888-7766", status: "Bukas" }
+            ],
+
+            communityReports: [
+                { id: 1, name: "Mang Tomas", desc: "Medyo mataas na po ang tubig sa Purok 3, kailangan po ng tulong sa paglikas.", time: "10 minuto ang nakalipas", image: "" }
+            ],
+
+            contacts: [
+                { name: "Municipal DRRMC Hotline", number: "0917-555-1234", desc: "Para sa agarang rescue at saklolo" },
+                { name: "School Principal Office", number: "(043) 123-4567", desc: "Mga katanungan ukol sa modyul at klase" },
+                { name: "Barangay Health Center", number: "0918-999-0000", desc: "Medical emergency assistance" }
+            ]
+        };
+
+        // --- Init on Load ---
+        window.onload = function() {
+            renderAll();
+        };
+
+        function renderAll() {
+            renderDashboard();
+            renderModules();
+            renderVolunteersTab();
+            renderUpdates();
+            renderCommunity();
+            renderAdminContacts();
+            renderManagementView();
+            renderBranding();
+        }
+
+        function renderBranding() {
+            document.getElementById('brand-school-name').innerText = appState.schoolBranding.name;
+            document.getElementById('announcement-text').innerText = appState.schoolBranding.announcement;
+            document.getElementById('dash-status-title').innerText = "Suspension Alert & Status";
+            document.getElementById('dash-status-desc').innerText = appState.schoolBranding.announcement;
+        }
+
+        // --- Tab Switching ---
+        function switchTab(tabId) {
+            const tabs = ['dashboard', 'modules', 'volunteers', 'updates', 'community', 'ai', 'management'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`btn-${t}`);
+                if(el) el.classList.add('hidden');
+                if(btn) btn.className = "tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-emerald-600 flex items-center space-x-2 whitespace-nowrap";
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if(activeBtn) {
+                activeBtn.className = "tab-btn px-4 py-3 text-sm font-semibold border-b-2 border-emerald-600 text-emerald-600 flex items-center space-x-2 whitespace-nowrap";
+            }
+        }
+
+        // --- Dashboard & General Rendering ---
+        function renderDashboard() {
+            document.getElementById('stat-modules').innerText = appState.modules.length;
+            document.getElementById('stat-volunteers').innerText = appState.volunteers.length;
+            document.getElementById('stat-updates').innerText = appState.updates.length;
+            document.getElementById('stat-help').innerText = appState.evacuations.length;
+
+            // Preview recent modules
+            const previewEl = document.getElementById('dashboard-modules-preview');
+            previewEl.innerHTML = appState.modules.slice(0, 3).map(m => `
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center text-xs">
+                    <div>
+                        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">${m.subject} | ${m.grade}</span>
+                        <h4 class="font-bold text-slate-800 mt-1">${m.title}</h4>
+                    </div>
+                    <button onclick="switchTab('modules')" class="bg-white border border-slate-300 hover:bg-emerald-50 text-slate-700 px-3 py-1.5 rounded-lg font-semibold transition">Tignan</button>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminContacts() {
+            const listEl = document.getElementById('admin-contacts-list');
+            listEl.innerHTML = appState.contacts.map(c => `
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center text-xs">
+                    <div>
+                        <h4 class="font-bold text-slate-800">${c.name}</h4>
+                        <p class="text-slate-500 text-[11px]">${c.desc}</p>
+                    </div>
+                    <a href="tel:${c.number}" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-bold flex items-center space-x-1 shadow-sm">
+                        <i class="fa-solid fa-phone text-[10px]"></i>
+                        <span>${c.number}</span>
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        // --- Modules Tab ---
+        function renderModules() {
+            const container = document.getElementById('modules-container');
+            const search = document.getElementById('search-module').value.toLowerCase();
+            
+            const filtered = appState.modules.filter(m => 
+                m.title.toLowerCase().includes(search) || m.subject.toLowerCase().includes(search) || m.grade.toLowerCase().includes(search)
+            );
+
+            container.innerHTML = filtered.map(m => `
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg uppercase">${m.subject} | ${m.grade}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 leading-tight">${m.title}</h3>
+                        <p class="text-xs text-slate-500 mt-2"><i class="fa-solid fa-chalkboard-user mr-1"></i> ${m.teacher}</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5"><i class="fa-regular fa-clock mr-1"></i> Na-upload: ${m.date}</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100">
+                        <button onclick="openDownloadModal(${m.id}, '${m.title.replace(/'/g, "\\'")}')" class="w-full bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 font-semibold py-2 rounded-xl text-sm transition border border-slate-200 hover:border-emerald-300 flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-cloud-arrow-down"></i>
+                            <span>I-download (PDF)</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- Download Handling & Volunteer Auto-Registration ---
+        function openDownloadModal(id, title) {
+            document.getElementById('download-mod-id').value = id;
+            document.getElementById('download-mod-title').innerText = title;
+            document.getElementById('dl-name').value = '';
+            document.getElementById('dl-role').value = 'Mag-aaral';
+            openModal('download-modal');
+        }
+
+        function handleDownloadSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('dl-name').value.trim();
+            const role = document.getElementById('dl-role').value;
+            const title = document.getElementById('download-mod-title').innerText;
+
+            if (role === 'Volunteer') {
+                const existingIndex = appState.volunteers.findIndex(v => v.name.toLowerCase() === name.toLowerCase());
+                
+                if (existingIndex >= 0) {
+                    appState.volunteers[existingIndex].count += 1;
+                    appState.volunteers[existingIndex].date = "Kaka-download lang";
+                } else {
+                    appState.volunteers.unshift({
+                        id: Date.now(),
+                        name: name,
+                        location: "Online Download",
+                        count: 1,
+                        date: "Ngayon lang"
+                    });
+                }
+                
+                renderVolunteersTab();
+                renderDashboard();
+                alertBox(`Salamat Volunteer ${name}! Naitala na ang iyong pag-download sa Volunteer Hub.`);
+            } else {
+                alertBox(`Salamat ${name} (${role}). Sinimulan na ang pag-download ng: ${title}`);
+            }
+
+            closeModal('download-modal');
+        }
+
+        // --- Volunteers Tab & Certificates ---
+        function renderVolunteersTab() {
+            const listEl = document.getElementById('volunteers-registry-list');
+            const totalCountEl = document.getElementById('stat-volunteers');
+            const totalModulesCounter = document.getElementById('total-vol-modules-counter');
+
+            totalCountEl.innerText = appState.volunteers.length;
+            const totalMods = appState.volunteers.reduce((sum, v) => sum + parseInt(v.count || 0), 0);
+            totalModulesCounter.innerText = totalMods + " Modyul";
+
+            listEl.innerHTML = appState.volunteers.map(v => `
+                <div class="p-4 bg-amber-50/40 rounded-xl border border-amber-100 flex justify-between items-center text-xs">
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-award text-amber-600 mr-1.5"></i> ${v.name}</h4>
+                        <p class="text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i> ${v.location}</p>
+                        <p class="text-slate-400 text-[10px] mt-1"><i class="fa-solid fa-clock mr-1"></i> ${v.date}</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="inline-block bg-amber-100 text-amber-800 px-2.5 py-1 rounded-lg font-extrabold text-sm mb-1">${v.count} Modyul</span>
+                        <p class="text-[10px] text-emerald-700 font-semibold"><i class="fa-solid fa-circle-check"></i> Naibigay sa Batang Mag-aaral</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function generateVolunteerCertificate(e) {
+            e.preventDefault();
+            const name = document.getElementById('vol-name-input').value.trim();
+            const location = document.getElementById('vol-loc-input').value.trim();
+            const count = parseInt(document.getElementById('vol-count-input').value) || 1;
+
+            appState.volunteers.unshift({
+                id: Date.now(),
+                name,
+                location,
+                count,
+                date: "Ngayon lang"
+            });
+
+            document.getElementById('cert-recipient-name').innerText = name;
+            document.getElementById('cert-location').innerText = location;
+            document.getElementById('cert-modules-count').innerText = count;
+
+            const card = document.getElementById('certificate-preview-card');
+            card.classList.remove('hidden');
+            card.scrollIntoView({ behavior: 'smooth' });
+
+            renderVolunteersTab();
+            renderDashboard();
+            alertBox(`Binabati kita, ${name}! Matagumpay na nabuo ang iyong Certificate of Recognition.`);
+        }
+
+        function printCertificate() {
+            window.print();
+        }
+
+        function closeCertificate() {
+            document.getElementById('certificate-preview-card').classList.add('hidden');
+        }
+
+        // --- Updates & Community ---
+        function renderUpdates() {
+            const container = document.getElementById('updates-container');
+            container.innerHTML = appState.updates.map(u => `
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-lg">${u.category}</span>
+                        <span class="text-slate-400"><i class="fa-regular fa-clock mr-1"></i> ${u.date}</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 text-base">${u.title}</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">${u.content}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderCommunity() {
+            const evacEl = document.getElementById('evacuation-list');
+            evacEl.innerHTML = appState.evacuations.map(e => `
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex justify-between items-center text-xs">
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-house-chimney text-emerald-600 mr-1"></i> ${e.name}</h4>
+                        <p class="text-slate-500 mt-0.5">Kapasidad: ${e.capacity}</p>
+                        <p class="text-slate-500">Contact: ${e.contact}</p>
+                    </div>
+                    <span class="bg-emerald-100 text-emerald-800 font-extrabold px-3 py-1.5 rounded-lg text-xs">${e.status}</span>
+                </div>
+            `).join('');
+
+            const repEl = document.getElementById('community-reports-list');
+            repEl.innerHTML = appState.communityReports.map(r => `
+                <div class="p-4 bg-rose-50/50 rounded-xl border border-rose-100 text-xs space-y-2">
+                    <div class="flex justify-between font-bold text-slate-800">
+                        <span><i class="fa-solid fa-user-circle text-rose-600 mr-1"></i> ${r.name}</span>
+                        <span class="text-[10px] text-slate-400 font-normal">${r.time}</span>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed">${r.desc}</p>
+                    ${r.image ? `<img src="${r.image}" class="h-28 rounded-lg object-cover border border-rose-200 mt-2">` : ''}
+                </div>
+            `).join('');
+        }
+
+        // --- Emergency Reporting Handling ---
+        let tempImageBase64 = null;
+
+        function openEmergencyModal() {
+            document.getElementById('emergency-name').value = '';
+            document.getElementById('emergency-desc').value = '';
+            document.getElementById('emergency-img').value = '';
+            document.getElementById('img-preview-container').classList.add('hidden');
+            tempImageBase64 = null;
+            openModal('emergency-modal');
+        }
+
+        function closeEmergencyModal() {
+            closeModal('emergency-modal');
+        }
+
+        function previewEmergencyImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    tempImageBase64 = e.target.result;
+                    document.getElementById('emergency-img-preview').src = tempImageBase64;
+                    document.getElementById('img-preview-container').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleEmergencySubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('emergency-name').value.trim();
+            const desc = document.getElementById('emergency-desc').value.trim();
+
+            appState.communityReports.unshift({
+                id: Date.now(),
+                name,
+                desc,
+                time: "Bagong ulat ngayon",
+                image: tempImageBase64 || ""
+            });
+
+            closeEmergencyModal();
+            renderCommunity();
+            alertBox("Naipadala na ang iyong emergency report sa mga kinauukulan. Manatiling ligtas!");
+        }
+
+        // --- Authentication & Account Creation ---
+        function openLoginModal() {
+            switchAuthMode('login');
+            openModal('login-modal');
+        }
+
+        function switchAuthMode(mode) {
+            const loginForm = document.getElementById('auth-login-form');
+            const regForm = document.getElementById('auth-register-form');
+            const loginBtn = document.getElementById('login-tab-btn');
+            const regBtn = document.getElementById('register-tab-btn');
+            const title = document.getElementById('login-modal-title');
+
+            if(mode === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                loginBtn.className = "flex-1 py-2 rounded-lg bg-white text-emerald-700 shadow-sm transition";
+                regBtn.className = "flex-1 py-2 rounded-lg text-slate-500 transition";
+                title.innerText = "Login sa Portal";
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                regBtn.className = "flex-1 py-2 rounded-lg bg-white text-emerald-700 shadow-sm transition";
+                loginBtn.className = "flex-1 py-2 rounded-lg text-slate-500 transition";
+                title.innerText = "Gumawa ng Bagong Account";
+            }
+        }
+
+        function handlePortalLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const pass = document.getElementById('login-pass').value;
+
+            const foundUser = appState.registeredUsers.find(u => u.email.toLowerCase() === email && u.pass === pass);
+
+            if(foundUser) {
+                appState.currentUser = { name: foundUser.name, email: foundUser.email, role: foundUser.role };
+                closeModal('login-modal');
+                updateNavbarAuthUI();
+                alertBox(`Matagumpay na naka-log in bilang ${foundUser.name} (${foundUser.role.toUpperCase()})`);
+                renderManagementView();
+            } else {
+                alertBox("Maling email o password. Pakisubukan muli o gumawa ng bagong account.");
+            }
+        }
+
+        function handlePortalRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const role = document.getElementById('reg-role').value;
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const pass = document.getElementById('reg-pass').value;
+
+            const existing = appState.registeredUsers.find(u => u.email.toLowerCase() === email);
+            if(existing) {
+                alertBox("Ang email na ito ay nakarehistro na. Mangyaring gumamit ng ibang email.");
+                return;
+            }
+
+            appState.registeredUsers.push({ name, email, pass, role });
+            appState.currentUser = { name, email, role };
+
+            closeModal('login-modal');
+            updateNavbarAuthUI();
+            alertBox(`Matagumpay na nairehistro at naka-log in ang account mo, ${name}!`);
+            renderManagementView();
+        }
+
+        function logout() {
+            appState.currentUser = null;
+            updateNavbarAuthUI();
+            switchTab('dashboard');
+            alertBox("Naka-log out na po kayo.");
+        }
+
+        function updateNavbarAuthUI() {
+            const btn = document.getElementById('auth-action-btn');
+            const managementTab = document.getElementById('btn-management');
+
+            if(appState.currentUser) {
+                btn.innerHTML = `<i class="fa-solid fa-right-from-bracket mr-1"></i> Log Out (${appState.currentUser.name})`;
+                btn.onclick = logout;
+                btn.className = "bg-rose-50 hover:bg-rose-100 text-rose-700 px-3.5 py-2 rounded-xl text-xs font-semibold transition border border-rose-200 flex items-center space-x-1.5";
+                
+                managementTab.classList.remove('hidden');
+                document.getElementById('management-tab-title').innerText = appState.currentUser.role === 'admin' ? 'Admin Management' : 'Teacher Portal';
+            } else {
+                btn.innerHTML = `<i class="fa-solid fa-user-shield mr-1"></i> Teacher / Admin Login`;
+                btn.onclick = openLoginModal;
+                btn.className = "bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3.5 py-2 rounded-xl text-xs font-semibold transition border border-emerald-200 flex items-center space-x-1.5";
+                
+                managementTab.classList.add('hidden');
+            }
+            renderManagementView();
+        }
+
+        // --- Management View Rendering ---
+        function renderManagementView() {
+            const teacherPanel = document.getElementById('teacher-management-panel');
+            const adminPanel = document.getElementById('admin-management-panel');
+            const adminBadge = document.getElementById('admin-only-badge');
+            const heading = document.getElementById('management-heading');
+
+            if (!appState.currentUser) return;
+
+            if (appState.currentUser.role === 'admin') {
+                teacherPanel.classList.remove('hidden');
+                adminPanel.classList.remove('hidden');
+                adminBadge.classList.remove('hidden');
+                heading.innerText = `Admin Management Portal (${appState.currentUser.name})`;
+
+                // Pre-fill admin settings
+                document.getElementById('admin-school-name').value = appState.schoolBranding.name;
+                document.getElementById('admin-school-phone').value = appState.schoolBranding.phone;
+                document.getElementById('admin-announcement-input').value = appState.schoolBranding.announcement;
+            } else {
+                teacherPanel.classList.remove('hidden');
+                adminPanel.classList.add('hidden');
+                adminBadge.classList.add('hidden');
+                heading.innerText = `Teacher Upload Portal (${appState.currentUser.name})`;
+            }
+        }
+
+        function handleTeacherUpload(e) {
+            e.preventDefault();
+            const title = document.getElementById('teacher-mod-title').value;
+            const subject = document.getElementById('teacher-mod-subject').value;
+            const grade = document.getElementById('teacher-mod-grade').value;
+            
+            appState.modules.unshift({
+                id: Date.now(),
+                title: title,
+                subject: subject,
+                grade: grade,
+                teacher: appState.currentUser.name,
+                date: "Kakabigay lang"
+            });
+            
+            document.getElementById('teacher-mod-title').value = '';
+            document.getElementById('teacher-mod-subject').value = '';
+            document.getElementById('teacher-mod-grade').value = '';
+            alertBox(`Matagumpay na nai-upload ang modyul: ${title}`);
+            renderModules();
+            renderDashboard();
+        }
+
+        function handleAdminSettingsUpdate(e) {
+            e.preventDefault();
+            appState.schoolBranding.name = document.getElementById('admin-school-name').value;
+            appState.schoolBranding.phone = document.getElementById('admin-school-phone').value;
+            appState.schoolBranding.announcement = document.getElementById('admin-announcement-input').value;
+
+            renderBranding();
+            alertBox("Matagumpay na nai-update ang impormasyon at anunsyo ng sistema!");
+        }
+
+        // --- AI Tutor Logic ---
+        function sendAIMessage() {
+            const inputEl = document.getElementById('ai-user-input');
+            const text = inputEl.value.trim();
+            if(!text) return;
+
+            const chatBox = document.getElementById('ai-chat-box');
+
+            // User Message
+            chatBox.innerHTML += `
+                <div class="flex items-start justify-end space-x-3">
+                    <div class="bg-emerald-700 text-white p-3.5 rounded-2xl shadow-sm text-xs max-w-lg leading-relaxed">
+                        ${text}
+                    </div>
+                    <div class="bg-slate-700 text-white p-2 rounded-xl text-xs"><i class="fa-solid fa-user"></i></div>
+                </div>
+            `;
+            inputEl.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            // Simulated AI Response
+            setTimeout(() => {
+                let reply = "Naiintindihan ko ang iyong katanungan. Sa panahon ng kalamidad, palaging sundin ang gabay ng inyong guro at lokal na pamahalaan. Kung ito ay tungkol sa modyul, maaari mong i-download ang mga PDF sa tab na 'Mga Modyul & Aralin'.";
+                const lower = text.toLowerCase();
+
+                if(lower.includes('bagyo') || lower.includes('ulan') || lower.includes('baha')) {
+                    reply = "Kapag may bagyo o baha, manatili sa loob ng bahay o lumikas agad sa pinakamalapit na Evacuation Center kung kinakailangan. Huwag kalimutang i-download ang inyong mga offline learning modules upang maipagpatuloy ang pag-aaral!";
+                } else if(lower.includes('sertipiko') || lower.includes('volunteer')) {
+                    reply = "Para makuha ang iyong Certificate of Recognition bilang Volunteer, pumunta sa 'Volunteer Hub & Sertipiko' tab at i-log ang iyong pangalan at bilang ng modyul na nailipat!";
+                }
+
+                chatBox.innerHTML += `
+                    <div class="flex items-start space-x-3">
+                        <div class="bg-emerald-700 text-white p-2 rounded-xl text-xs"><i class="fa-solid fa-robot"></i></div>
+                        <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 text-xs text-slate-700 max-w-lg leading-relaxed">
+                            ${reply}
+                        </div>
+                    </div>
+                `;
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 800);
+        }
+
+        function handleAIPressKey(e) {
+            if(e.key === 'Enter') sendAIMessage();
+        }
+
+        // --- Utility Modals & Alerts ---
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+            const content = modal.querySelector('div > div');
+            if(content) content.classList.remove('scale-95');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('opacity-0');
+            const content = modal.querySelector('div > div');
+            if(content) content.classList.add('scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 200);
+        }
+
+        function dismissAnnouncement() {
+            document.getElementById('announcement-banner').style.display = 'none';
+        }
+
+        function alertBox(message) {
+            const box = document.getElementById('custom-alert-box');
+            document.getElementById('alert-box-text').innerText = message;
+            box.classList.remove('translate-y-32', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-32', 'opacity-0');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
